@@ -1,0 +1,21 @@
+# 雾凇拼音 (rime-ice) 挂载补丁示例
+# 将本文件合并到你的 Rime 用户目录下的 rime_ice.custom.yaml，然后重新部署一次即可。
+# 此后新增/遗忘英文单词均实时生效，无需再修改词库或重新部署。
+
+patch:
+  "engine/processors/@before 0": lua_processor@*auto_en_processor
+  "engine/translators/@before 6": lua_translator@*auto_en_translator
+  "engine/filters/@before last": lua_filter@*auto_en_filter
+
+  # 以下均为可选配置，不写则使用默认值
+  # auto_en:
+  #   data_file: auto_en_user.tsv        # 持久化文件名（位于 Rime 用户目录）
+  #   min_word_len: 3                    # 收录英文词最小长度
+  #   max_word_len: 40                   # 收录英文词最大长度
+  #   max_candidates: 3                  # 每次最多返回的联想候选数量
+  #   short_prefix_min_count: 3          # 2 字母极短前缀联想的最低词频门槛
+  #   promote_exact_min_count: 2         # 与中文整词冲突时，完整匹配英文置顶所需的最低词频
+  #   forget_keys:                       # 一键忘词快捷键
+  #     - Control+Delete
+  #     - Control+KP_Delete
+  #     - Control+k
